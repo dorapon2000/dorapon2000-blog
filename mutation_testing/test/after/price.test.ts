@@ -30,8 +30,14 @@ describe('calcTotal', () => {
     expect(calcTotal([{ price: 5000, quantity: 1 }], 'none')).toBe(5500);
   });
 
-  it('小計が 3,000 円ちょうどから会員の割引が付く', () => {
-    expect(calcTotal([{ price: 2999, quantity: 1 }], 'gold')).toBe(3848);
-    expect(calcTotal([{ price: 3000, quantity: 1 }], 'gold')).toBe(3520);
+  it.each([
+    { rank: 'none', price: 2999, expected: 3848 },
+    { rank: 'none', price: 3000, expected: 3850 },
+    { rank: 'silver', price: 2999, expected: 3848 },
+    { rank: 'silver', price: 3000, expected: 3685 },
+    { rank: 'gold', price: 2999, expected: 3848 },
+    { rank: 'gold', price: 3000, expected: 3520 },
+  ] as const)('小計が 3,000 円ちょうどから会員の割引が付く（$rank、$price 円）', ({ rank, price, expected }) => {
+    expect(calcTotal([{ price, quantity: 1 }], rank)).toBe(expected);
   });
 });

@@ -1,8 +1,8 @@
-02:23:35 (70235) INFO ProjectReader Found 1 of 17 file(s) to be mutated.
-02:23:35 (70235) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
-02:23:36 (70235) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
-02:23:37 (70235) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-02:23:37 (70235) INFO DryRunExecutor Initial test run succeeded. Ran 7 tests in 0 seconds (net 6.466657999999711 ms, overhead 214.5333420000003 ms).
+03:39:22 (15602) INFO ProjectReader Found 1 of 17 file(s) to be mutated.
+03:39:23 (15602) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
+03:39:23 (15602) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
+03:39:24 (15602) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+03:39:24 (15602) INFO DryRunExecutor Initial test run succeeded. Ran 12 tests in 0 seconds (net 8.226732000000197 ms, overhead 264.7732679999998 ms).
 
 All tests/price.test.ts
   ✓ calcTotal > 小計が 5,000 円未満なら送料がかかる [line 5] (killed 11)
@@ -11,9 +11,14 @@ All tests/price.test.ts
   ✓ calcTotal > silver 会員は割引される [line 17] (killed 5)
   ✓ calcTotal > 数量が 0 なら例外を投げる [line 21] (killed 3)
   ✓ calcTotal > 割引後が 5,000 円ちょうどなら送料は無料 [line 28] (killed 1)
-  ✓ calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く [line 33] (killed 2)
+  ~ calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く（none、2999 円） [line 40] (covered 20)
+  ~ calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く（none、3000 円） [line 40] (covered 29)
+  ✓ calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く（silver、2999 円） [line 40] (killed 1)
+  ✓ calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く（silver、3000 円） [line 40] (killed 1)
+  ~ calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く（gold、2999 円） [line 40] (covered 20)
+  ~ calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く（gold、3000 円） [line 40] (covered 28)
 
-Ran 1.84 tests per mutant on average.
+Ran 1.97 tests per mutant on average.
 ----------|------------------|----------|-----------|------------|----------|----------|
           | % Mutation score |          |           |            |          |          |
 File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
@@ -21,5 +26,5 @@ File      |  total | covered | # killed | # timeout | # survived | # no cov | # 
 All files | 100.00 |  100.00 |       37 |         0 |          0 |        0 |        0 |
  price.ts | 100.00 |  100.00 |       37 |         0 |          0 |        0 |        0 |
 ----------|--------|---------|----------|-----------|------------|----------|----------|
-02:23:41 (70235) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/fixed-after.html
-02:23:41 (70235) INFO MutationTestExecutor Done in 6 seconds.
+03:39:28 (15602) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/fixed-after.html
+03:39:28 (15602) INFO MutationTestExecutor Done in 5 seconds.

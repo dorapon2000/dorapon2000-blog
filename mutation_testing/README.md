@@ -50,7 +50,7 @@ Stryker の HTML のレポートは `reports/mutation/<SRC_DIR のフォルダ�
 SRC_DIR=src/buggy TEST_DIR=test/before npx vitest run --coverage --no-color > results/coverage-buggy-before.txt
 SRC_DIR=src/buggy TEST_DIR=test/before npx stryker run --reporters clear-text,html > results/stryker-buggy-before.txt
 
-# バグのあるコードと、穴を塞いだテスト（2 つ落ちる）
+# バグのあるコードと、穴を塞いだテスト（3 つ落ちる）
 SRC_DIR=src/buggy TEST_DIR=test/after npx vitest run --no-color > results/test-buggy-after.txt
 
 # 直したコードと、穴を塞いだテスト

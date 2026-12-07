@@ -1,12 +1,13 @@
 
  RUN  v5.1.2 /Users/.../mutation_testing
 
- ❯ test/after/price.test.ts (7 tests | 2 failed) 13ms
-   ❯ calcTotal (7)
+ ❯ test/after/price.test.ts (12 tests | 3 failed) 13ms
+   ❯ calcTotal (12)
      × silver 会員は割引される 6ms
      × 割引後が 5,000 円ちょうどなら送料は無料 1ms
+     × 小計が 3,000 円ちょうどから会員の割引が付く（silver、3000 円） 1ms
 
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  test/after/price.test.ts > calcTotal > silver 会員は割引される
 AssertionError: expected 6402 to be 6270 // Object.is equality
@@ -25,7 +26,7 @@ AssertionError: expected 6402 to be 6270 // Object.is equality
      19|   });
      20|
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
 
  FAIL  test/after/price.test.ts > calcTotal > 割引後が 5,000 円ちょうどなら送料は無料
 AssertionError: expected 6050 to be 5500 // Object.is equality
@@ -44,11 +45,30 @@ AssertionError: expected 6050 to be 5500 // Object.is equality
      31|   });
      32|
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/after/price.test.ts > calcTotal > 小計が 3,000 円ちょうどから会員の割引が付く（silver、3000 円）
+AssertionError: expected 3751 to be 3685 // Object.is equality
+
+- Expected
++ Received
+
+- 3685
++ 3751
+
+ ❯ test/after/price.test.ts:41:55
+     39|     { rank: 'gold', price: 3000, expected: 3520 },
+     40|   ] as const)('小計が 3,000 円ちょうどから会員の割引が付く（$rank、$price 円）', ({ rank, pr…
+     41|     expect(calcTotal([{ price, quantity: 1 }], rank)).toBe(expected);
+       |                                                       ^
+     42|   });
+     43| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
 
 
  Test Files  1 failed (1)
-      Tests  2 failed | 5 passed (7)
-   Start at  02:23:31
-   Duration  238ms (import 32%, tests 30%, transform 24%, worker 13%)
+      Tests  3 failed | 9 passed (12)
+   Start at  03:39:18
+   Duration  240ms (import 38%, tests 31%, transform 18%, worker 12%)
 
