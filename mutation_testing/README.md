@@ -2,12 +2,12 @@
 
 「カバレッジ 100% のテストにミューテーションテストでバグを見つける」の検証コードです。
 
-料金計算の関数 `src/price.ts` に、2 つのテストを用意しています。どちらも行・分岐のカバレッジは 100% です。
+料金計算の関数 `src/price.ts` に、2 つのテストを用意しています。どちらも C0・C1 のカバレッジは 100% です。
 
 | SUITE | テスト | 中身 |
 | --- | --- | --- |
-| `before` | `test/before/price.test.ts` | assert をわざと弱くしたテスト |
-| `after` | `test/after/price.test.ts` | ミューテーションテストで生き残った変異を殺すように、テストを直して足したもの |
+| `before` | `test/before/price.test.ts` | C0・C1 のカバレッジは 100% だが、わざと穴を作ったテスト |
+| `after` | `test/after/price.test.ts` | 穴を塞ぐように、テストを直して足したもの |
 
 # Requirements
 
