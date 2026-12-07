@@ -1,8 +1,8 @@
-22:30:52 (40769) INFO ProjectReader Found 1 of 12 file(s) to be mutated.
-22:30:52 (40769) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
-22:30:52 (40769) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
-22:30:54 (40769) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-22:30:54 (40769) INFO DryRunExecutor Initial test run succeeded. Ran 5 tests in 0 seconds (net 6.147174999999834 ms, overhead 212.85282500000017 ms).
+01:44:04 (45162) INFO ProjectReader Found 1 of 14 file(s) to be mutated.
+01:44:04 (45162) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
+01:44:04 (45162) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
+01:44:05 (45162) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+01:44:06 (45162) INFO DryRunExecutor Initial test run succeeded. Ran 5 tests in 0 seconds (net 4.958600000000047 ms, overhead 274.04139999999995 ms).
 
 All tests/price.test.ts
   ✓ calcTotal > 小計が 5,000 円未満なら送料がかかる [line 5] (killed 11)
@@ -50,15 +50,6 @@ Tests ran:
     calcTotal > silver 会員の割引は gold 会員より小さい
 
 
-[Survived] StringLiteral
-src/price.ts:26:25
--       } else if (rank === 'silver') {
-+       } else if (rank === "") {
-Tests ran:
-    calcTotal > 小計が 5,000 円を超えれば送料は無料
-    calcTotal > silver 会員の割引は gold 会員より小さい
-
-
 [Survived] BlockStatement
 src/price.ts:26:35
 -       } else if (rank === 'silver') {
@@ -66,6 +57,15 @@ src/price.ts:26:35
 -       }
 +       } else if (rank === 'silver') {}
 Tests ran:
+    calcTotal > silver 会員の割引は gold 会員より小さい
+
+
+[Survived] StringLiteral
+src/price.ts:26:25
+-       } else if (rank === 'silver') {
++       } else if (rank === "") {
+Tests ran:
+    calcTotal > 小計が 5,000 円を超えれば送料は無料
     calcTotal > silver 会員の割引は gold 会員より小さい
 
 
@@ -96,5 +96,5 @@ File      |  total | covered | # killed | # timeout | # survived | # no cov | # 
 All files |  78.38 |   78.38 |       29 |         0 |          8 |        0 |        0 |
  price.ts |  78.38 |   78.38 |       29 |         0 |          8 |        0 |        0 |
 ----------|--------|---------|----------|-----------|------------|----------|----------|
-22:30:57 (40769) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/before.html
-22:30:57 (40769) INFO MutationTestExecutor Done in 5 seconds.
+01:44:09 (45162) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/before.html
+01:44:09 (45162) INFO MutationTestExecutor Done in 5 seconds.

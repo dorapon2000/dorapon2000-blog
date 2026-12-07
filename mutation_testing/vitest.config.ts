@@ -1,11 +1,11 @@
 import { defineConfig } from 'vitest/config';
 
-// SUITE=before でテストを足す前、SUITE=after で足した後のテストを走らせる
-const suite = process.env.SUITE ?? 'before';
+// TEST_DIR に、走らせるテストのフォルダ（test/before か test/after）を指定する
+const testDir = process.env.TEST_DIR ?? 'test/before';
 
 export default defineConfig({
   test: {
-    include: [`test/${suite}/**/*.test.ts`],
+    include: [`${testDir}/**/*.test.ts`],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],

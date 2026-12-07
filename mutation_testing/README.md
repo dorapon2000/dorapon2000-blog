@@ -4,10 +4,10 @@
 
 料金計算の関数 `src/price.ts` に、2 つのテストを用意しています。どちらも C0・C1 のカバレッジは 100% です。
 
-| SUITE | テスト | 中身 |
+| TEST_DIR | テスト | 中身 |
 | --- | --- | --- |
-| `before` | `test/before/price.test.ts` | C0・C1 のカバレッジは 100% だが、わざと穴を作ったテスト |
-| `after` | `test/after/price.test.ts` | 穴を塞ぐように、テストを直して足したもの |
+| `test/before` | `test/before/price.test.ts` | C0・C1 のカバレッジは 100% だが、わざと穴を作ったテスト |
+| `test/after` | `test/after/price.test.ts` | 穴を塞ぐように、テストを直して足したもの |
 
 # Requirements
 
@@ -24,23 +24,23 @@ npm install
 
 # Usage
 
-環境変数 `SUITE` で、走らせるテストを選びます。省略すると `before` です。
+環境変数 `TEST_DIR` で、走らせるテストのフォルダを選びます。省略すると `test/before` です。
 
 ```sh
 # カバレッジを測る
-SUITE=before npx vitest run --coverage
+TEST_DIR=test/before npx vitest run --coverage
 
 # ミューテーションテストを走らせる
-SUITE=before npx stryker run
+TEST_DIR=test/before npx stryker run
 ```
 
-Stryker の HTML のレポートは `reports/mutation/<SUITE>.html` に出ます。
+Stryker の HTML のレポートは `reports/mutation/<フォルダ名>.html`（`before.html` か `after.html`） に出ます。
 
 記事では次を実行しました。結果は `results/` にあります。
 
 ```sh
-SUITE=before npx vitest run --coverage --no-color > results/coverage-before.txt
-SUITE=before npx stryker run --reporters clear-text,html > results/stryker-before.txt
-SUITE=after npx vitest run --coverage --no-color > results/coverage-after.txt
-SUITE=after npx stryker run --reporters clear-text,html > results/stryker-after.txt
+TEST_DIR=test/before npx vitest run --coverage --no-color > results/coverage-before.txt
+TEST_DIR=test/before npx stryker run --reporters clear-text,html > results/stryker-before.txt
+TEST_DIR=test/after npx vitest run --coverage --no-color > results/coverage-after.txt
+TEST_DIR=test/after npx stryker run --reporters clear-text,html > results/stryker-after.txt
 ```

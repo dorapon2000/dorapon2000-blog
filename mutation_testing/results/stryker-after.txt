@@ -1,8 +1,8 @@
-22:31:02 (41185) INFO ProjectReader Found 1 of 14 file(s) to be mutated.
-22:31:02 (41185) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
-22:31:02 (41185) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
-22:31:04 (41185) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-22:31:04 (41185) INFO DryRunExecutor Initial test run succeeded. Ran 7 tests in 0 seconds (net 5.52547299999992 ms, overhead 267.4745270000001 ms).
+01:44:14 (45547) INFO ProjectReader Found 1 of 15 file(s) to be mutated.
+01:44:14 (45547) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
+01:44:14 (45547) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
+01:44:15 (45547) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+01:44:16 (45547) INFO DryRunExecutor Initial test run succeeded. Ran 7 tests in 0 seconds (net 7.008970999999974 ms, overhead 229.99102900000003 ms).
 
 All tests/price.test.ts
   ✓ calcTotal > 小計が 5,000 円未満なら送料がかかる [line 5] (killed 11)
@@ -21,5 +21,5 @@ File      |  total | covered | # killed | # timeout | # survived | # no cov | # 
 All files | 100.00 |  100.00 |       37 |         0 |          0 |        0 |        0 |
  price.ts | 100.00 |  100.00 |       37 |         0 |          0 |        0 |        0 |
 ----------|--------|---------|----------|-----------|------------|----------|----------|
-22:31:07 (41185) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/after.html
-22:31:07 (41185) INFO MutationTestExecutor Done in 5 seconds.
+01:44:19 (45547) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/after.html
+01:44:19 (45547) INFO MutationTestExecutor Done in 5 seconds.
