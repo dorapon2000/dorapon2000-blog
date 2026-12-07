@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calcTotal } from '../../src/price.js';
+import { calcTotal } from '@/price';
 
 describe('calcTotal', () => {
   it('小計が 5,000 円未満なら送料がかかる', () => {

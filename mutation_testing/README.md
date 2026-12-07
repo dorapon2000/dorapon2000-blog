@@ -2,12 +2,14 @@
 
 「カバレッジ 100% のテストにミューテーションテストでバグを見つける」の検証コードです。
 
-料金計算の関数 `src/price.ts` に、2 つのテストを用意しています。どちらも C0・C1 のカバレッジは 100% です。
+料金計算の関数 `price.ts` を 2 つ、テストを 2 つ用意しています。
 
-| TEST_DIR | テスト | 中身 |
-| --- | --- | --- |
-| `test/before` | `test/before/price.test.ts` | C0・C1 のカバレッジは 100% だが、わざと穴を作ったテスト |
-| `test/after` | `test/after/price.test.ts` | 穴を塞ぐように、テストを直して足したもの |
+| フォルダ | 中身 |
+| --- | --- |
+| `src/buggy` | バグが 2 つある `price.ts`（送料無料の境界を `>` にした、silver 会員の割引を 3% にした） |
+| `src/fixed` | バグを直した `price.ts` |
+| `test/before` | C0・C1 のカバレッジは 100% だが、わざと穴を作ったテスト |
+| `test/after` | 穴を塞ぐように、テストを直して足したもの |
 
 # Requirements
 
@@ -24,23 +26,34 @@ npm install
 
 # Usage
 
-環境変数 `TEST_DIR` で、走らせるテストのフォルダを選びます。省略すると `test/before` です。
+2 つの環境変数で、テストするコードと走らせるテストを選びます。テストの `import '@/price'` が `SRC_DIR` の `price.ts` を指します。
+
+| 環境変数 | 値 | 省略したとき |
+| --- | --- | --- |
+| `SRC_DIR` | `src/buggy` か `src/fixed` | `src/buggy` |
+| `TEST_DIR` | `test/before` か `test/after` | `test/before` |
 
 ```sh
 # カバレッジを測る
-TEST_DIR=test/before npx vitest run --coverage
+SRC_DIR=src/buggy TEST_DIR=test/before npx vitest run --coverage
 
 # ミューテーションテストを走らせる
-TEST_DIR=test/before npx stryker run
+SRC_DIR=src/buggy TEST_DIR=test/before npx stryker run
 ```
 
-Stryker の HTML のレポートは `reports/mutation/<フォルダ名>.html`（`before.html` か `after.html`） に出ます。
+Stryker の HTML のレポートは `reports/mutation/<SRC_DIR のフォルダ名>-<TEST_DIR のフォルダ名>.html`（`buggy-before.html` など）に出ます。
 
 記事では次を実行しました。結果は `results/` にあります。
 
 ```sh
-TEST_DIR=test/before npx vitest run --coverage --no-color > results/coverage-before.txt
-TEST_DIR=test/before npx stryker run --reporters clear-text,html > results/stryker-before.txt
-TEST_DIR=test/after npx vitest run --coverage --no-color > results/coverage-after.txt
-TEST_DIR=test/after npx stryker run --reporters clear-text,html > results/stryker-after.txt
+# バグのあるコードと、穴のあるテスト
+SRC_DIR=src/buggy TEST_DIR=test/before npx vitest run --coverage --no-color > results/coverage-buggy-before.txt
+SRC_DIR=src/buggy TEST_DIR=test/before npx stryker run --reporters clear-text,html > results/stryker-buggy-before.txt
+
+# バグのあるコードと、穴を塞いだテスト（2 つ落ちる）
+SRC_DIR=src/buggy TEST_DIR=test/after npx vitest run --no-color > results/test-buggy-after.txt
+
+# 直したコードと、穴を塞いだテスト
+SRC_DIR=src/fixed TEST_DIR=test/after npx vitest run --coverage --no-color > results/coverage-fixed-after.txt
+SRC_DIR=src/fixed TEST_DIR=test/after npx stryker run --reporters clear-text,html > results/stryker-fixed-after.txt
 ```

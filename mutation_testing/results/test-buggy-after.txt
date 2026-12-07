@@ -1,0 +1,54 @@
+
+ RUN  v5.1.2 /Users/.../mutation_testing
+
+ ❯ test/after/price.test.ts (7 tests | 2 failed) 13ms
+   ❯ calcTotal (7)
+     × silver 会員は割引される 6ms
+     × 割引後が 5,000 円ちょうどなら送料は無料 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/after/price.test.ts > calcTotal > silver 会員は割引される
+AssertionError: expected 6402 to be 6270 // Object.is equality
+
+- Expected
++ Received
+
+- 6270
++ 6402
+
+ ❯ test/after/price.test.ts:18:65
+     16|
+     17|   it('silver 会員は割引される', () => {
+     18|     expect(calcTotal([{ price: 3000, quantity: 2 }], 'silver')).toBe(6…
+       |                                                                 ^
+     19|   });
+     20|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/after/price.test.ts > calcTotal > 割引後が 5,000 円ちょうどなら送料は無料
+AssertionError: expected 6050 to be 5500 // Object.is equality
+
+- Expected
++ Received
+
+- 5500
++ 6050
+
+ ❯ test/after/price.test.ts:30:63
+     28|   it('割引後が 5,000 円ちょうどなら送料は無料', () => {
+     29|     expect(calcTotal([{ price: 4999, quantity: 1 }], 'none')).toBe(604…
+     30|     expect(calcTotal([{ price: 5000, quantity: 1 }], 'none')).toBe(550…
+       |                                                               ^
+     31|   });
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  02:23:31
+   Duration  238ms (import 32%, tests 30%, transform 24%, worker 13%)
+

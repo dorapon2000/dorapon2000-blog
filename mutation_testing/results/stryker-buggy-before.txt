@@ -1,8 +1,8 @@
-01:44:04 (45162) INFO ProjectReader Found 1 of 14 file(s) to be mutated.
-01:44:04 (45162) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
-01:44:04 (45162) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
-01:44:05 (45162) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-01:44:06 (45162) INFO DryRunExecutor Initial test run succeeded. Ran 5 tests in 0 seconds (net 4.958600000000047 ms, overhead 274.04139999999995 ms).
+02:23:23 (69722) INFO ProjectReader Found 1 of 13 file(s) to be mutated.
+02:23:23 (69722) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
+02:23:23 (69722) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
+02:23:24 (69722) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+02:23:25 (69722) INFO DryRunExecutor Initial test run succeeded. Ran 5 tests in 0 seconds (net 19.81923500000005 ms, overhead 244.18076499999995 ms).
 
 All tests/price.test.ts
   ✓ calcTotal > 小計が 5,000 円未満なら送料がかかる [line 5] (killed 11)
@@ -12,7 +12,7 @@ All tests/price.test.ts
   ✓ calcTotal > 数量が 0 なら例外を投げる [line 22] (killed 2)
 
 [Survived] StringLiteral
-src/price.ts:17:23
+src/buggy/price.ts:17:23
 -         throw new Error('数量は 1 以上にしてください');
 +         throw new Error("");
 Tests ran:
@@ -20,7 +20,7 @@ Tests ran:
 
 
 [Survived] ConditionalExpression
-src/price.ts:23:7
+src/buggy/price.ts:23:7
 -     if (subtotal >= MEMBER_DISCOUNT_THRESHOLD) {
 +     if (true) {
 Tests ran:
@@ -31,7 +31,7 @@ Tests ran:
 
 
 [Survived] EqualityOperator
-src/price.ts:23:7
+src/buggy/price.ts:23:7
 -     if (subtotal >= MEMBER_DISCOUNT_THRESHOLD) {
 +     if (subtotal > MEMBER_DISCOUNT_THRESHOLD) {
 Tests ran:
@@ -42,7 +42,7 @@ Tests ran:
 
 
 [Survived] ConditionalExpression
-src/price.ts:26:16
+src/buggy/price.ts:26:16
 -       } else if (rank === 'silver') {
 +       } else if (false) {
 Tests ran:
@@ -50,18 +50,8 @@ Tests ran:
     calcTotal > silver 会員の割引は gold 会員より小さい
 
 
-[Survived] BlockStatement
-src/price.ts:26:35
--       } else if (rank === 'silver') {
--         discount = Math.floor((subtotal * 5) / 100);
--       }
-+       } else if (rank === 'silver') {}
-Tests ran:
-    calcTotal > silver 会員の割引は gold 会員より小さい
-
-
 [Survived] StringLiteral
-src/price.ts:26:25
+src/buggy/price.ts:26:25
 -       } else if (rank === 'silver') {
 +       } else if (rank === "") {
 Tests ran:
@@ -69,18 +59,28 @@ Tests ran:
     calcTotal > silver 会員の割引は gold 会員より小さい
 
 
+[Survived] BlockStatement
+src/buggy/price.ts:26:35
+-       } else if (rank === 'silver') {
+-         discount = Math.floor((subtotal * 3) / 100);
+-       }
++       } else if (rank === 'silver') {}
+Tests ran:
+    calcTotal > silver 会員の割引は gold 会員より小さい
+
+
 [Survived] ArithmeticOperator
-src/price.ts:27:30
--         discount = Math.floor((subtotal * 5) / 100);
-+         discount = Math.floor((subtotal / 5) / 100);
+src/buggy/price.ts:27:30
+-         discount = Math.floor((subtotal * 3) / 100);
++         discount = Math.floor((subtotal / 3) / 100);
 Tests ran:
     calcTotal > silver 会員の割引は gold 会員より小さい
 
 
 [Survived] EqualityOperator
-src/price.ts:32:20
--     const shipping = discounted >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-+     const shipping = discounted > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+src/buggy/price.ts:32:20
+-     const shipping = discounted > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
++     const shipping = discounted >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
 Tests ran:
     calcTotal > 小計が 5,000 円未満なら送料がかかる
     calcTotal > 小計が 5,000 円を超えれば送料は無料
@@ -96,5 +96,5 @@ File      |  total | covered | # killed | # timeout | # survived | # no cov | # 
 All files |  78.38 |   78.38 |       29 |         0 |          8 |        0 |        0 |
  price.ts |  78.38 |   78.38 |       29 |         0 |          8 |        0 |        0 |
 ----------|--------|---------|----------|-----------|------------|----------|----------|
-01:44:09 (45162) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/before.html
-01:44:09 (45162) INFO MutationTestExecutor Done in 5 seconds.
+02:23:29 (69722) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/buggy-before.html
+02:23:29 (69722) INFO MutationTestExecutor Done in 6 seconds.
