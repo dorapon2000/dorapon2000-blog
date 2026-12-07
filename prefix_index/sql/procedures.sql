@@ -73,9 +73,10 @@ BEGIN
     WHERE x.seq <= p_ops;
 END//
 
--- 1 つのパターンのテーブルを作り、操作ごとに 1 回の空回しと 3 回の計測をする
+-- 1 つのパターンのテーブルを作り、操作ごとに 1 回の空回しと 10 回の計測をする
 CREATE PROCEDURE bench_pattern(IN p_pattern VARCHAR(8), IN p_ops INT)
 BEGIN
+  DECLARE c_runs INT DEFAULT 10;
   DECLARE v_rows INT;
   DECLARE v_t0 DATETIME(6);
   DECLARE v_run INT;
@@ -89,15 +90,22 @@ BEGIN
   INSERT INTO t SELECT * FROM src;
 
   IF p_pattern <> 'none' THEN
-    SET v_t0 = SYSDATE(6);
     SET @ddl = CONCAT('ALTER TABLE t ADD INDEX idx_hash (hash',
                       IF(p_pattern = 'full', '', CONCAT('(', SUBSTRING(p_pattern, 2), ')')),
                       ')');
-    PREPARE stmt FROM @ddl;
-    EXECUTE stmt;
-    DEALLOCATE PREPARE stmt;
-    INSERT INTO result VALUES (v_rows, p_pattern, 'add_index', 1, 1,
-                               TIMESTAMPDIFF(MICROSECOND, v_t0, SYSDATE(6)), 0, 0, 0);
+    SET v_run = 1;
+    WHILE v_run <= c_runs DO
+      IF v_run > 1 THEN
+        ALTER TABLE t DROP INDEX idx_hash;
+      END IF;
+      SET v_t0 = SYSDATE(6);
+      PREPARE stmt FROM @ddl;
+      EXECUTE stmt;
+      DEALLOCATE PREPARE stmt;
+      INSERT INTO result VALUES (v_rows, p_pattern, 'add_index', v_run, 1,
+                                 TIMESTAMPDIFF(MICROSECOND, v_t0, SYSDATE(6)), 0, 0, 0);
+      SET v_run = v_run + 1;
+    END WHILE;
   END IF;
 
   ANALYZE TABLE t;
@@ -112,7 +120,7 @@ BEGIN
   WHILE v_i <= 5 DO
     SET v_op = ELT(v_i, 'select_val', 'select_id', 'insert', 'update_val', 'update_hash');
     SET v_run = 0;
-    WHILE v_run <= 3 DO
+    WHILE v_run <= c_runs DO
       CALL bench_op(v_rows, p_pattern, v_op, p_ops, v_run);
       SET v_run = v_run + 1;
     END WHILE;
@@ -175,7 +183,7 @@ BEGIN
   END IF;
 END//
 
--- 3 回の計測の中央値を、操作 1 回あたりに直して出す
+-- 10 回の計測の平均と標準偏差を、操作 1 回あたりに直して出す
 CREATE PROCEDURE report(IN p_rows INT)
 BEGIN
   SELECT pattern,
@@ -185,28 +193,24 @@ BEGIN
   WHERE rows_n = p_rows
   ORDER BY FIELD(pattern, 'none', 'p4', 'p8', 'p16', 'p32', 'full');
 
-  SELECT pattern, ROUND(elapsed_us / 1000) AS add_index_ms
+  SELECT pattern,
+         ROUND(AVG(elapsed_us) / 1000) AS add_index_ms,
+         ROUND(STDDEV_SAMP(elapsed_us) / 1000) AS sd_ms
   FROM result
   WHERE rows_n = p_rows AND op = 'add_index'
+  GROUP BY pattern
   ORDER BY FIELD(pattern, 'p4', 'p8', 'p16', 'p32', 'full');
 
   SELECT pattern, op,
-         ROUND(elapsed_us / ops, 1) AS us_per_op,
-         ROUND(min_us / ops, 1) AS min,
-         ROUND(max_us / ops, 1) AS max,
-         ROUND(bp_reads / ops, 2) AS disk_reads_per_op,
-         ROUND(bp_requests / ops, 1) AS page_reads_per_op,
+         ROUND(AVG(elapsed_us / ops), 1) AS us_per_op,
+         ROUND(STDDEV_SAMP(elapsed_us / ops), 1) AS sd,
+         ROUND(AVG(bp_reads / ops), 2) AS disk_reads_per_op,
+         ROUND(AVG(bp_requests / ops), 1) AS page_reads_per_op,
          -- probe から読む 1 行を引く
-         ROUND(rows_read / ops - 1, 1) AS rows_read_per_op
-  FROM (SELECT r.*,
-               ROW_NUMBER() OVER w AS rn,
-               COUNT(*) OVER (PARTITION BY pattern, op) AS cnt,
-               MIN(elapsed_us) OVER (PARTITION BY pattern, op) AS min_us,
-               MAX(elapsed_us) OVER (PARTITION BY pattern, op) AS max_us
-        FROM result r
-        WHERE rows_n = p_rows AND op <> 'add_index'
-        WINDOW w AS (PARTITION BY pattern, op ORDER BY elapsed_us)) x
-  WHERE rn = CEIL(cnt / 2)
+         ROUND(AVG(rows_read / ops) - 1, 1) AS rows_read_per_op
+  FROM result
+  WHERE rows_n = p_rows AND op <> 'add_index'
+  GROUP BY pattern, op
   ORDER BY FIELD(op, 'select_val', 'select_id', 'insert', 'update_val', 'update_hash'),
            FIELD(pattern, 'none', 'p4', 'p8', 'p16', 'p32', 'full');
 END//
