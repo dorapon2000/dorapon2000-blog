@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS result (
   ops INT NOT NULL,
   elapsed_us BIGINT NOT NULL,
   bp_reads BIGINT NOT NULL,      -- buffer pool に無く、ディスクから読んだページ数
-  bp_requests BIGINT NOT NULL,   -- buffer pool に読みに行ったページ数
+  bp_requests BIGINT NOT NULL,   -- buffer pool から読んだページ数（ディスクから読んだ分も含む）
   rows_read BIGINT NOT NULL,     -- InnoDB から読んだ行数
   PRIMARY KEY (rows_n, pattern, op, run)
 );
