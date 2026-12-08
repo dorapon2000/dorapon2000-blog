@@ -4,14 +4,14 @@
  ❯ test/after/price.test.ts (12 tests | 3 failed) 14ms
    ❯ calcTotal (12)
      ❯ 送料 (3)
-       × 割引後が 5,000 円ちょうどなら送料は無料 6ms
+       × 割引後が 5,000 円ちょうどから送料が無料になる 6ms
      ❯ 会員の割引 (8)
        × silver 会員は割引される 1ms
        × 小計が 3,000 円ちょうどから割引が付く（silver、3000 円） 1ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
 
- FAIL  test/after/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円ちょうどなら送料は無料
+ FAIL  test/after/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円ちょうどから送料が無料になる
 AssertionError: expected 6050 to be 5500 // Object.is equality
 
 - Expected
@@ -21,7 +21,7 @@ AssertionError: expected 6050 to be 5500 // Object.is equality
 + 6050
 
  ❯ test/after/price.test.ts:17:65
-     15|     it('割引後が 5,000 円ちょうどなら送料は無料', () => {
+     15|     it('割引後が 5,000 円ちょうどから送料が無料になる', () => {
      16|       expect(calcTotal([{ price: 4999, quantity: 1 }], 'none')).toBe(6…
      17|       expect(calcTotal([{ price: 5000, quantity: 1 }], 'none')).toBe(5…
        |                                                                 ^
@@ -71,6 +71,6 @@ AssertionError: expected 3751 to be 3685 // Object.is equality
 
  Test Files  1 failed (1)
       Tests  3 failed | 9 passed (12)
-   Start at  02:56:30
-   Duration  298ms (transform 47%, import 27%, tests 19%, worker 7%)
+   Start at  03:25:05
+   Duration  315ms (transform 41%, import 27%, tests 18%, worker 13%)
 

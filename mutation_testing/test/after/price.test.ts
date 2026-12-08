@@ -3,16 +3,16 @@ import { calcTotal } from '@/price';
 
 describe('calcTotal', () => {
   describe('送料', () => {
-    it('小計が 5,000 円未満なら送料がかかる', () => {
+    it('割引後が 5,000 円未満なら送料がかかる', () => {
       expect(calcTotal([{ price: 1000, quantity: 1 }], 'none')).toBe(1650);
     });
 
-    it('小計が 5,000 円を超えれば送料は無料', () => {
+    it('割引後が 5,000 円以上なら送料は無料', () => {
       expect(calcTotal([{ price: 3000, quantity: 2 }], 'none')).toBe(6600);
     });
 
     // <-- 追加
-    it('割引後が 5,000 円ちょうどなら送料は無料', () => {
+    it('割引後が 5,000 円ちょうどから送料が無料になる', () => {
       expect(calcTotal([{ price: 4999, quantity: 1 }], 'none')).toBe(6048);
       expect(calcTotal([{ price: 5000, quantity: 1 }], 'none')).toBe(5500);
     });
