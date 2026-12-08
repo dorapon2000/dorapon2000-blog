@@ -5,8 +5,8 @@
 
  Test Files  1 passed (1)
       Tests  12 passed (12)
-   Start at  03:39:20
-   Duration  275ms (worker 39%, import 32%, transform 16%, tests 13%)
+   Start at  02:56:32
+   Duration  332ms (transform 36%, worker 33%, import 24%, tests 7%)
 
  % Coverage report from v8
 No files with missing coverage.
