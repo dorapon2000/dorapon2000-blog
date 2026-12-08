@@ -1,0 +1,100 @@
+03:24:56 (83923) INFO ProjectReader Found 1 of 17 file(s) to be mutated.
+03:24:56 (83923) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
+03:24:57 (83923) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
+03:24:58 (83923) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+03:24:58 (83923) INFO DryRunExecutor Initial test run succeeded. Ran 5 tests in 0 seconds (net 6.213613000000009 ms, overhead 257.786387 ms).
+
+All tests/price.test.ts
+  ✓ calcTotal > 割引後が 5,000 円未満なら送料がかかる [line 5] (killed 11)
+  ✓ calcTotal > 割引後が 5,000 円以上なら送料は無料 [line 9] (killed 6)
+  ✓ calcTotal > gold 会員は割引される [line 13] (killed 1)
+  ✓ calcTotal > silver 会員の割引は gold 会員より小さい [line 17] (killed 9)
+  ✓ calcTotal > 数量が 0 なら例外を投げる [line 22] (killed 2)
+
+[Survived] StringLiteral
+src/buggy/price.ts:17:23
+-         throw new Error('数量は 1 以上にしてください');
++         throw new Error("");
+Tests ran:
+    calcTotal > 数量が 0 なら例外を投げる
+
+
+[Survived] ConditionalExpression
+src/buggy/price.ts:23:7
+-     if (subtotal >= MEMBER_DISCOUNT_THRESHOLD) {
++     if (true) {
+Tests ran:
+    calcTotal > 割引後が 5,000 円未満なら送料がかかる
+    calcTotal > 割引後が 5,000 円以上なら送料は無料
+    calcTotal > gold 会員は割引される
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/buggy/price.ts:23:7
+-     if (subtotal >= MEMBER_DISCOUNT_THRESHOLD) {
++     if (subtotal > MEMBER_DISCOUNT_THRESHOLD) {
+Tests ran:
+    calcTotal > 割引後が 5,000 円未満なら送料がかかる
+    calcTotal > 割引後が 5,000 円以上なら送料は無料
+    calcTotal > gold 会員は割引される
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/buggy/price.ts:26:16
+-       } else if (rank === 'silver') {
++       } else if (false) {
+Tests ran:
+    calcTotal > 割引後が 5,000 円以上なら送料は無料
+    calcTotal > silver 会員の割引は gold 会員より小さい
+
+
+[Survived] StringLiteral
+src/buggy/price.ts:26:25
+-       } else if (rank === 'silver') {
++       } else if (rank === "") {
+Tests ran:
+    calcTotal > 割引後が 5,000 円以上なら送料は無料
+    calcTotal > silver 会員の割引は gold 会員より小さい
+
+
+[Survived] BlockStatement
+src/buggy/price.ts:26:35
+-       } else if (rank === 'silver') {
+-         discount = Math.floor((subtotal * 3) / 100);
+-       }
++       } else if (rank === 'silver') {}
+Tests ran:
+    calcTotal > silver 会員の割引は gold 会員より小さい
+
+
+[Survived] ArithmeticOperator
+src/buggy/price.ts:27:30
+-         discount = Math.floor((subtotal * 3) / 100);
++         discount = Math.floor((subtotal / 3) / 100);
+Tests ran:
+    calcTotal > silver 会員の割引は gold 会員より小さい
+
+
+[Survived] EqualityOperator
+src/buggy/price.ts:32:20
+-     const shipping = discounted > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
++     const shipping = discounted >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+Tests ran:
+    calcTotal > 割引後が 5,000 円未満なら送料がかかる
+    calcTotal > 割引後が 5,000 円以上なら送料は無料
+    calcTotal > gold 会員は割引される
+  and 1 more test!
+
+
+Ran 1.92 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  78.38 |   78.38 |       29 |         0 |          8 |        0 |        0 |
+ price.ts |  78.38 |   78.38 |       29 |         0 |          8 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+03:25:02 (83923) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/buggy-before.html
+03:25:02 (83923) INFO MutationTestExecutor Done in 6 seconds.

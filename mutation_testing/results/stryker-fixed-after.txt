@@ -1,0 +1,30 @@
+03:25:09 (84372) INFO ProjectReader Found 1 of 17 file(s) to be mutated.
+03:25:10 (84372) INFO Instrumenter Instrumented 1 source file(s) with 37 mutant(s)
+03:25:10 (84372) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
+03:25:11 (84372) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+03:25:12 (84372) INFO DryRunExecutor Initial test run succeeded. Ran 12 tests in 0 seconds (net 7.6663619999999355 ms, overhead 269.33363800000006 ms).
+
+All tests/price.test.ts
+  ✓ calcTotal > 送料 > 割引後が 5,000 円未満なら送料がかかる [line 6] (killed 11)
+  ✓ calcTotal > 送料 > 割引後が 5,000 円以上なら送料は無料 [line 10] (killed 6)
+  ✓ calcTotal > 送料 > 割引後が 5,000 円ちょうどから送料が無料になる [line 15] (killed 1)
+  ✓ calcTotal > 会員の割引 > gold 会員は割引される [line 22] (killed 9)
+  ✓ calcTotal > 会員の割引 > silver 会員は割引される [line 26] (killed 5)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、2999 円） [line 38] (covered 20)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、3000 円） [line 38] (covered 29)
+  ✓ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、2999 円） [line 38] (killed 1)
+  ✓ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、3000 円） [line 38] (killed 1)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、2999 円） [line 38] (covered 20)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、3000 円） [line 38] (covered 28)
+  ✓ calcTotal > 数量 > 数量が 0 なら例外を投げる [line 44] (killed 3)
+
+Ran 2.32 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files | 100.00 |  100.00 |       37 |         0 |          0 |        0 |        0 |
+ price.ts | 100.00 |  100.00 |       37 |         0 |          0 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+03:25:18 (84372) INFO HtmlReporter Your report can be found at: file:///Users/.../mutation_testing/reports/mutation/fixed-after.html
+03:25:18 (84372) INFO MutationTestExecutor Done in 8 seconds.

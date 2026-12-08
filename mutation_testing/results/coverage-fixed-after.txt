@@ -1,0 +1,20 @@
+
+ RUN  v5.1.2 /Users/.../mutation_testing
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  03:25:06
+   Duration  348ms (transform 37%, import 32%, worker 22%, tests 8%)
+
+ % Coverage report from v8
+No files with missing coverage.
+1 file fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 17/17 )
+Branches     : 100% ( 10/10 )
+Functions    : 100% ( 1/1 )
+Lines        : 100% ( 17/17 )
+================================================================================
