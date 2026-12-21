@@ -1,0 +1,33 @@
+12:42:13 (1073) INFO ProjectReader Found 1 of 34 file(s) to be mutated.
+12:42:13 (1073) INFO Instrumenter Instrumented 1 source file(s) with 32 mutant(s)
+12:42:13 (1073) INFO ConcurrencyTokenProvider Creating 7 test runner process(es).
+12:42:14 (1073) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+12:42:15 (1073) INFO DryRunExecutor Initial test run succeeded. Ran 15 tests in 0 seconds (net 6.4791120000003275 ms, overhead 253.52088799999967 ms).
+
+All tests/price.test.ts
+  ✓ calcTotal > 送料 > 割引後が 5,000 円未満なら送料がかかる [line 6] (killed 11)
+  ✓ calcTotal > 送料 > 割引後が 5,000 円以上なら送料は無料 [line 10] (killed 7)
+  ✓ calcTotal > 送料 > 割引後が 5,000 円ちょうどから送料が無料になる [line 14] (killed 1)
+  ✓ calcTotal > 送料 > 会員の割引後が 5,000 円未満なら、割引前が 5,000 円以上でも送料がかかる [line 20] (killed 5)
+  ✓ calcTotal > 会員の割引 > gold 会員は割引される [line 26] (killed 3)
+  ~ calcTotal > 会員の割引 > silver 会員は割引される [line 30] (covered 30)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、2999 円） [line 41] (covered 28)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、3000 円） [line 41] (covered 30)
+  ✓ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、2999 円） [line 41] (killed 1)
+  ✓ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、3000 円） [line 41] (killed 1)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、2999 円） [line 41] (covered 24)
+  ~ calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、3000 円） [line 41] (covered 26)
+  ~ calcTotal > 会員の割引 > 割引は商品の並び順によらず、小計に対して付く [line 46] (covered 26)
+  ~ calcTotal > 会員の割引 > 割引は同じ商品を分けて入れても、小計に対して 1 回だけ切り捨てる [line 52] (covered 30)
+  ✓ calcTotal > 数量 > 数量が 0 なら例外を投げる [line 59] (killed 3)
+
+Ran 3.03 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files | 100.00 |  100.00 |       32 |         0 |          0 |        0 |        0 |
+ price.ts | 100.00 |  100.00 |       32 |         0 |          0 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+12:42:18 (1073) INFO HtmlReporter Your report can be found at: file:///Users/.../property_based_testing/reports/mutation/fixed-final.html
+12:42:18 (1073) INFO MutationTestExecutor Done in 5 seconds.

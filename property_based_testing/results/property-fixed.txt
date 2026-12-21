@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /Users/.../property_based_testing
+
+ ✓ test/property/price.test.ts > calcTotal の性質 > ① 並び順を変えても支払額は同じ 849ms
+ ✓ test/property/price.test.ts > calcTotal の性質 > ② まとめて入れても、複数回に分けて入れても同じ 1111ms
+ ✓ test/property/price.test.ts > calcTotal の性質 > ③ テストオラクルと一致する 810ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  12:43:53
+   Duration  3.09s (tests 96%, transform 2%, setup 1%, import 1%)
+

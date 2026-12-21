@@ -1,0 +1,24 @@
+
+ RUN  v5.1.2 /Users/.../property_based_testing
+
+ ✓ test/final/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円未満なら送料がかかる 2ms
+ ✓ test/final/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円以上なら送料は無料 0ms
+ ✓ test/final/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円ちょうどから送料が無料になる 0ms
+ ✓ test/final/price.test.ts > calcTotal > 送料 > 会員の割引後が 5,000 円未満なら、割引前が 5,000 円以上でも送料がかかる 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > gold 会員は割引される 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > silver 会員は割引される 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、2999 円） 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、3000 円） 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、2999 円） 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、3000 円） 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、2999 円） 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、3000 円） 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 割引は商品の並び順によらず、小計に対して付く 0ms
+ ✓ test/final/price.test.ts > calcTotal > 会員の割引 > 割引は同じ商品を分けて入れても、小計に対して 1 回だけ切り捨てる 0ms
+ ✓ test/final/price.test.ts > calcTotal > 数量 > 数量が 0 なら例外を投げる 1ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  12:43:59
+   Duration  294ms (transform 43%, setup 27%, import 16%, tests 8%, worker 7%)
+
