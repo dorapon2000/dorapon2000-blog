@@ -1,0 +1,32 @@
+
+ RUN  v5.1.2 /Users/.../property_based_testing
+      Coverage enabled with v8
+
+ ✓ test/after/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円未満なら送料がかかる 4ms
+ ✓ test/after/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円以上なら送料は無料 0ms
+ ✓ test/after/price.test.ts > calcTotal > 送料 > 割引後が 5,000 円ちょうどから送料が無料になる 1ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > gold 会員は割引される 0ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > silver 会員は割引される 0ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、2999 円） 0ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（none、3000 円） 0ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、2999 円） 0ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（silver、3000 円） 0ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、2999 円） 0ms
+ ✓ test/after/price.test.ts > calcTotal > 会員の割引 > 小計が 3,000 円ちょうどから割引が付く（gold、3000 円） 0ms
+ ✓ test/after/price.test.ts > calcTotal > 数量 > 数量が 0 なら例外を投げる 1ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  12:43:40
+   Duration  639ms (transform 34%, worker 26%, setup 24%, import 11%, tests 4%)
+
+ % Coverage report from v8
+No files with missing coverage.
+1 file fully covered.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 16/16 )
+Branches     : 100% ( 10/10 )
+Functions    : 100% ( 1/1 )
+Lines        : 100% ( 16/16 )
+================================================================================

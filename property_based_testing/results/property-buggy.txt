@@ -1,0 +1,150 @@
+
+ RUN  v5.1.2 /Users/.../property_based_testing
+
+ × test/property/price.test.ts > calcTotal の性質 > ① 並び順を変えても支払額は同じ 28ms
+   → Property failed after 3 tests
+{ seed: 1, path: "2:4:2:2:2:2:2:2:5:6:5:6:7:5:6:8:7", endOnFailure: true }
+Counterexample: [[{"price":4,"quantity":3},{"price":1494,"quantity":2}],"gold"]
+Shrunk 16 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/property/price.test.ts > calcTotal の性質 > ② まとめて入れても、複数回に分けて入れても同じ 6ms
+   → Property failed after 1 tests
+{ seed: 1, path: "0:1:0:2:1:2:2:1:2", endOnFailure: true }
+Counterexample: [[{"price":600,"quantity":5}],"silver"]
+Shrunk 8 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ × test/property/price.test.ts > calcTotal の性質 > ③ テストオラクルと一致する 6ms
+   → Property failed after 1 tests
+{ seed: 1, path: "0:1:2:3:3:1:1:1:3:1:1:1:1:2:1:1:1:1:1:1:1:4:8:6:1:2:4", endOnFailure: true }
+Counterexample: [[{"price":5,"quantity":1},{"price":3083,"quantity":5}],"silver"]
+Shrunk 26 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/property/price.test.ts > calcTotal の性質 > ① 並び順を変えても支払額は同じ
+Error: Property failed after 3 tests
+{ seed: 1, path: "2:4:2:2:2:2:2:2:5:6:5:6:7:5:6:8:7", endOnFailure: true }
+Counterexample: [[{"price":4,"quantity":3},{"price":1494,"quantity":2}],"gold"]
+Shrunk 16 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ test/property/price.test.ts:9:8
+      7| describe('calcTotal の性質', () => {
+      8|   it('① 並び順を変えても支払額は同じ', () => {
+      9|     fc.assert(
+       |        ^
+     10|       fc.property(cartArb, rankArb, (items, rank) => {
+     11|         expect(calcTotal([...items].reverse(), rank)).toBe(calcTotal(i…
+
+Caused by: AssertionError: expected 3848 to be 3522 // Object.is equality
+
+- Expected
++ Received
+
+- 3522
++ 3848
+
+ ❯ test/property/price.test.ts:11:55
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ test/property/price.test.ts:9:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  test/property/price.test.ts > calcTotal の性質 > ② まとめて入れても、複数回に分けて入れても同じ
+Error: Property failed after 1 tests
+{ seed: 1, path: "0:1:0:2:1:2:2:1:2", endOnFailure: true }
+Counterexample: [[{"price":600,"quantity":5}],"silver"]
+Shrunk 8 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ test/property/price.test.ts:17:8
+     15|
+     16|   it('② まとめて入れても、複数回に分けて入れても同じ', () => {
+     17|     fc.assert(
+       |        ^
+     18|       fc.property(cartArb, rankArb, (items, rank) => {
+     19|         const split = items.flatMap(({ price, quantity }) =>
+
+Caused by: AssertionError: expected 3817 to be 3685 // Object.is equality
+
+- Expected
++ Received
+
+- 3685
++ 3817
+
+ ❯ test/property/price.test.ts:22:40
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ test/property/price.test.ts:17:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  test/property/price.test.ts > calcTotal の性質 > ③ テストオラクルと一致する
+Error: Property failed after 1 tests
+{ seed: 1, path: "0:1:2:3:3:1:1:1:3:1:1:1:1:2:1:1:1:1:1:1:1:4:8:6:1:2:4", endOnFailure: true }
+Counterexample: [[{"price":5,"quantity":1},{"price":3083,"quantity":5}],"silver"]
+Shrunk 26 time(s)
+
+Hint: Enable verbose mode in order to have the list of all failing values encountered during the run
+ ❯ buildError node_modules/fast-check/lib/fast-check.js:2497:16
+ ❯ throwIfFailed node_modules/fast-check/lib/fast-check.js:2504:8
+ ❯ reportRunDetails node_modules/fast-check/lib/fast-check.js:2520:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2711:53
+ ❯ test/property/price.test.ts:28:8
+     26|
+     27|   it('③ テストオラクルと一致する', () => {
+     28|     fc.assert(
+       |        ^
+     29|       fc.property(cartArb, rankArb, (items, rank) => {
+     30|         expect(calcTotal(items, rank)).toBe(oracleCalcTotal(items, ran…
+
+Caused by: AssertionError: expected 16115 to be 16113 // Object.is equality
+
+- Expected
++ Received
+
+- 16113
++ 16115
+
+ ❯ test/property/price.test.ts:30:40
+ ❯ Property.predicate node_modules/fast-check/lib/fast-check.js:1379:99
+ ❯ Property.run node_modules/fast-check/lib/fast-check.js:1348:24
+ ❯ propertyExecution node_modules/fast-check/lib/fast-check.js:2589:23
+ ❯ run node_modules/fast-check/lib/fast-check.js:2685:91
+ ❯ runIt node_modules/fast-check/lib/fast-check.js:2582:15
+ ❯ check node_modules/fast-check/lib/fast-check.js:2701:14
+ ❯ Module.assert node_modules/fast-check/lib/fast-check.js:2706:14
+ ❯ test/property/price.test.ts:28:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  12:43:43
+   Duration  453ms (transform 37%, tests 25%, setup 19%, import 16%, worker 3%)
+

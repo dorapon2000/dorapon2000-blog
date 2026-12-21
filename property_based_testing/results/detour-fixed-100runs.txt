@@ -1,0 +1,10 @@
+
+ RUN  v5.1.2 /Users/.../property_based_testing
+
+ ✓ test/detour/price.test.ts > 商品を足しても支払額は下がらない 10ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:44:08
+   Duration  334ms (setup 37%, transform 22%, tests 17%, import 14%, worker 9%)
+
