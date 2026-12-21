@@ -1,0 +1,12 @@
+{
+  "name": "webpack_module_ids_webpack5",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "build": "webpack && MODULE_IDS=natural webpack && MODULE_IDS=named webpack && MODULE_IDS=deterministic webpack"
+  },
+  "devDependencies": {
+    "webpack": "5.113.0",
+    "webpack-cli": "7.3.1"
+  }
+}
