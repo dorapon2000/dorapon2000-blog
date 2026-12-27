@@ -1,0 +1,134 @@
++ ./load.sh 10000 20
+ Container neo4j_vs_rdb-mysql-1 Recreate 
+ Container neo4j_vs_rdb-mysql-1 Recreated 
+ Container neo4j_vs_rdb-mysql-1 Starting 
+ Container neo4j_vs_rdb-mysql-1 Started 
+ Container neo4j_vs_rdb-mysql-1 Waiting 
+ Container neo4j_vs_rdb-mysql-1 Healthy 
+Table	Op	Msg_type	Msg_text
+bench.users	analyze	status	OK
+bench.follows	analyze	status	OK
+
+real	0m1.735s
+user	0m0.110s
+sys	0m0.065s
+ Container neo4j_vs_rdb-neo4j-1 Stopping 
+ Container neo4j_vs_rdb-neo4j-1 Stopped 
+ Container neo4j_vs_rdb-neo4j-run-fe65d7fe94df Creating 
+ Container neo4j_vs_rdb-neo4j-run-fe65d7fe94df Created 
+WARNING: Using incubator modules: jdk.incubator.vector
+Starting to import, the following output will be saved in the directory: /logs/neo4j-admin-import-2026-12-27.12.33.54
+  Logging information: import.log
+  Detailed progress reporting (JSON formatted): progress.json.log
+  Import data errors / violations (JSON formatted): report.json.log
+
+NOTE this directory will be cleared on the completion of a successful import.
+
+Neo4j version: 2026.11.0
+Importing the contents of these files into /data/databases/neo4j:
+Nodes:
+  [User]:
+  /import/users_header.csv
+  /import/users.csv
+
+Relationships:
+  FOLLOWS:
+  /import/follows_header.csv
+  /import/follows.csv
+
+
+Available resources:
+  Total machine memory: 7.751GiB
+  Free machine memory: 5.116GiB
+  Max heap memory : 910.5MiB
+  Max worker threads: 8
+  Configured max memory: 3.835GiB
+  High parallel IO: true
+
+Import starting
+  Page cache size: 1.992GiB
+  Number of worker threads: 8
+  Estimated number of nodes: 10.000
+  Estimated number of relationships: 200.310
+
+Dec 27, 2026 12:33:57 PM org.apache.lucene.internal.vectorization.PanamaVectorizationProvider <init>
+INFO: Java vector incubator API enabled; uses preferredBitSize=256; FMA enabled
+Importing nodes
+.......... .......... .......... .......... ..........   5% ∆718ms [718ms] 
+.......... .......... .......... .......... ..........  10% ∆3ms [721ms] 
+.......... .......... .......... .......... ..........  15% ∆0ms [721ms] 
+.......... .......... .......... .......... ..........  20% ∆1ms [722ms] 
+.......... .......... .......... .......... ..........  25% ∆0ms [723ms] 
+.......... .......... .......... .......... ..........  30% ∆0ms [724ms] 
+.......... .......... .......... .......... ..........  35% ∆0ms [724ms] 
+.......... .......... .......... .......... ..........  40% ∆0ms [725ms] 
+.......... .......... .......... .......... ..........  45% ∆0ms [725ms] 
+.......... .......... .......... .......... ..........  50% ∆0ms [726ms] 
+.......... .......... .......... .......... ..........  55% ∆0ms [726ms] 
+.......... .......... .......... .......... ..........  60% ∆0ms [726ms] 
+.......... .......... .......... .......... ..........  65% ∆0ms [727ms] 
+.......... .......... .......... .......... ..........  70% ∆0ms [727ms] 
+.......... .......... .......... .......... ..........  75% ∆0ms [727ms] 
+.......... .......... .......... .......... ..........  80% ∆0ms [728ms] 
+.......... .......... .......... .......... ..........  85% ∆0ms [728ms] 
+.......... .......... .......... .......... ..........  90% ∆0ms [728ms] 
+.......... .......... .......... .......... ..........  95% ∆0ms [729ms] 
+.......... .......... .......... .......... .......... 100% ∆0ms [729ms] 
+Prepare ID mapper
+.......... .......... .......... .......... ..........   5% ∆35ms [35ms] 
+.......... .......... .......... .......... ..........  10% ∆0ms [35ms] 
+.......... .......... .......... .......... ..........  15% ∆1ms [37ms] 
+.......... .......... .......... .......... ..........  20% ∆1ms [39ms] 
+.......... .......... .......... .......... ..........  25% ∆3ms [42ms] 
+.......... .......... .......... .......... ..........  30% ∆0ms [43ms] 
+.......... .......... .......... .......... ..........  35% ∆33ms [76ms] 
+.......... .......... .......... .......... ..........  40% ∆2ms [78ms] 
+.......... .......... .......... .......... ..........  45% ∆0ms [79ms] 
+.......... .......... .......... .......... ..........  50% ∆3ms [82ms] 
+.......... .......... .......... .......... ..........  55% ∆0ms [82ms] 
+.......... .......... .......... .......... ..........  60% ∆0ms [83ms] 
+.......... .......... .......... .......... ..........  65% ∆0ms [83ms] 
+.......... .......... .......... .......... ..........  70% ∆1ms [84ms] 
+.......... .......... .......... .......... ..........  75% ∆1ms [85ms] 
+.......... .......... .......... .......... ..........  80% ∆4ms [89ms] 
+.......... .......... .......... .......... ..........  85% ∆0ms [90ms] 
+.......... .......... .......... .......... ..........  90% ∆0ms [91ms] 
+.......... .......... .......... .......... ..........  95% ∆0ms [91ms] 
+.......... .......... .......... .......... .......... 100% ∆0ms [92ms] 
+Imported Stats[processed=10000, created=10000, updated=0, deleted=0] nodes in 916ms
+  using configuration:Configuration[numberOfWorkers=8, temporaryPath=/data/databases/neo4j/temp, applyBatchSize=64, sorterSizeSwitchFactor=0.35]
+Importing relationships
+.......... .......... .......... .......... ..........   5% ∆358ms [358ms] 
+.......... .......... .......... .......... ..........  10% ∆138ms [496ms] 
+.......... .......... .......... .......... ..........  15% ∆93ms [589ms] 
+.......... .......... .......... .......... ..........  20% ∆68ms [658ms] 
+.......... .......... .......... .......... ..........  25% ∆87ms [745ms] 
+.......... .......... .......... .......... ..........  30% ∆99ms [845ms] 
+.......... .......... .......... .......... ..........  35% ∆106ms [952ms] 
+.......... .......... .......... .......... ..........  40% ∆114ms [1s 66ms] 
+.......... .......... .......... .......... ..........  45% ∆108ms [1s 175ms] 
+.......... .......... .......... .......... ..........  50% ∆163ms [1s 338ms] 
+.......... .......... .......... .......... ..........  55% ∆88ms [1s 426ms] 
+.......... .......... .......... .......... ..........  60% ∆45ms [1s 471ms] 
+.......... .......... .......... .......... ..........  65% ∆53ms [1s 525ms] 
+.......... .......... .......... .......... ..........  70% ∆29ms [1s 554ms] 
+.......... .......... .......... .......... ..........  75% ∆24ms [1s 578ms] 
+.......... .......... .......... .......... ..........  80% ∆30ms [1s 609ms] 
+.......... .......... .......... .......... ..........  85% ∆31ms [1s 641ms] 
+.......... .......... .......... .......... ..........  90% ∆30ms [1s 671ms] 
+.......... .......... .......... .......... ..........  95% ∆25ms [1s 697ms] 
+.......... .......... .......... .......... .......... 100% ∆114ms [1s 811ms] 
+Imported Stats[processed=200000, created=200000, updated=0, deleted=0] relationships in 1s 818ms
+Flushing stores
+Flush completed in 34ms
+IMPORT DONE in 6s 15ms.
+
+real	0m11.646s
+user	0m0.142s
+sys	0m0.118s
+ Container neo4j_vs_rdb-neo4j-1 Recreate 
+ Container neo4j_vs_rdb-neo4j-1 Recreated 
+ Container neo4j_vs_rdb-neo4j-1 Starting 
+ Container neo4j_vs_rdb-neo4j-1 Started 
+ Container neo4j_vs_rdb-neo4j-1 Waiting 
+ Container neo4j_vs_rdb-neo4j-1 Healthy 
