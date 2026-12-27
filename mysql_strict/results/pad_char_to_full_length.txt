@@ -1,0 +1,38 @@
+-- sql/11_char.sql
+SET SESSION sql_mode = 'PAD_CHAR_TO_FULL_LENGTH'
+
+Query OK, 0 rows affected, 1 warning
+
+Warning (Code 3090): Changing sql mode 'PAD_CHAR_TO_FULL_LENGTH' is deprecated. It will be removed in a future release.
+SELECT @@SESSION.sql_mode
+
++-------------------------+
+| @@SESSION.sql_mode      |
++-------------------------+
+| PAD_CHAR_TO_FULL_LENGTH |
++-------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t11
+
+Query OK, 0 rows affected
+
+CREATE TABLE t11 (c CHAR(10))
+
+Query OK, 0 rows affected
+
+INSERT INTO t11 VALUES ('ab   '), ('ab')
+
+Query OK, 2 rows affected
+Records: 2  Duplicates: 0  Warnings: 0
+
+SELECT c, CHAR_LENGTH(c) FROM t11
+
++------------+----------------+
+| c          | CHAR_LENGTH(c) |
++------------+----------------+
+| ab         |             10 |
+| ab         |             10 |
++------------+----------------+
+2 rows in set
+

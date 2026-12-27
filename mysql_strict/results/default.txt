@@ -1,0 +1,347 @@
+-- sql/01_not_null.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t1
+
+Query OK, 0 rows affected
+
+CREATE TABLE t1 (a INT NOT NULL, b VARCHAR(10) NOT NULL, c INT NOT NULL)
+
+Query OK, 0 rows affected
+
+ERROR 1364 (HY000) at line 4: Field 'b' doesn't have a default value
+INSERT INTO t1 (a) VALUES (1)
+
+Error (Code 1364): Field 'b' doesn't have a default value
+Error (Code 1364): Field 'c' doesn't have a default value
+SELECT * FROM t1
+
+Empty set
+
+-- sql/02_too_long.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t2
+
+Query OK, 0 rows affected
+
+CREATE TABLE t2 (c VARCHAR(5))
+
+Query OK, 0 rows affected
+
+INSERT INTO t2 VALUES ('1234567890')
+
+ERROR 1406 (22001) at line 4: Data too long for column 'c' at row 1
+SELECT c FROM t2
+
+Empty set
+
+-- sql/03_out_of_range.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t3
+
+Query OK, 0 rows affected
+
+CREATE TABLE t3 (n TINYINT)
+
+Query OK, 0 rows affected
+
+ERROR 1264 (22003) at line 4: Out of range value for column 'n' at row 1
+INSERT INTO t3 VALUES (1000)
+
+SELECT n FROM t3
+
+Empty set
+
+-- sql/04_not_number.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t4
+
+Query OK, 0 rows affected
+
+CREATE TABLE t4 (n INT)
+
+Query OK, 0 rows affected
+
+INSERT INTO t4 VALUES ('123abc')
+
+ERROR 1265 (01000) at line 4: Data truncated for column 'n' at row 1
+INSERT INTO t4 VALUES ('abc')
+
+SELECT n FROM t4
+
+Empty set
+
+ERROR 1366 (HY000) at line 5: Incorrect integer value: 'abc' for column 'n' at row 1
+-- sql/05_enum.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t5
+
+Query OK, 0 rows affected
+
+CREATE TABLE t5 (e ENUM('a','b'))
+
+Query OK, 0 rows affected
+
+ERROR 1265 (01000) at line 4: Data truncated for column 'e' at row 1
+INSERT INTO t5 VALUES ('x')
+
+SELECT e, e+0 FROM t5
+
+Empty set
+
+-- sql/06_set.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t6
+
+Query OK, 0 rows affected
+
+CREATE TABLE t6 (s SET('a','b'))
+
+Query OK, 0 rows affected
+
+ERROR 1265 (01000) at line 4: Data truncated for column 's' at row 1
+INSERT INTO t6 VALUES ('a,x,b')
+
+SELECT s FROM t6
+
+Empty set
+
+-- sql/07_invalid_date.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t7
+
+Query OK, 0 rows affected
+
+CREATE TABLE t7 (d DATE)
+
+Query OK, 0 rows affected
+
+INSERT INTO t7 VALUES ('2026-02-30')
+
+ERROR 1292 (22007) at line 4: Incorrect date value: '2026-02-30' for column 'd' at row 1
+SELECT d FROM t7
+
+Empty set
+
+-- sql/08_zero_date.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t8
+
+Query OK, 0 rows affected
+
+CREATE TABLE t8 (d DATE)
+
+Query OK, 0 rows affected
+
+INSERT INTO t8 VALUES ('0000-00-00')
+
+ERROR 1292 (22007) at line 4: Incorrect date value: '0000-00-00' for column 'd' at row 1
+SELECT d FROM t8
+
+Empty set
+
+-- sql/09_zero_in_date.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t9
+
+Query OK, 0 rows affected
+
+CREATE TABLE t9 (d DATE)
+
+Query OK, 0 rows affected
+
+INSERT INTO t9 VALUES ('2010-00-01')
+
+ERROR 1292 (22007) at line 4: Incorrect date value: '2010-00-01' for column 'd' at row 1
+SELECT d FROM t9
+
+Empty set
+
+-- sql/10_auto_increment.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t10
+
+Query OK, 0 rows affected
+
+CREATE TABLE t10 (id INT AUTO_INCREMENT PRIMARY KEY, v VARCHAR(10))
+
+Query OK, 0 rows affected
+
+INSERT INTO t10 (id, v) VALUES (0, 'zero'), (NULL, 'null')
+
+Query OK, 2 rows affected
+Records: 2  Duplicates: 0  Warnings: 0
+
+SELECT * FROM t10
+
++----+------+
+| id | v    |
++----+------+
+|  1 | zero |
+|  2 | null |
++----+------+
+2 rows in set
+
+-- sql/11_char_compare.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+SELECT _utf8mb4'a' = _utf8mb4'a ' COLLATE utf8mb4_general_ci AS general_ci,
+       _utf8mb4'a' = _utf8mb4'a ' COLLATE utf8mb4_0900_ai_ci AS 0900_ai_ci
+
++------------+------------+
+| general_ci | 0900_ai_ci |
++------------+------------+
+|          1 |          0 |
++------------+------------+
+1 row in set
+
+-- sql/11_char.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t11
+
+Query OK, 0 rows affected
+
+CREATE TABLE t11 (c CHAR(10))
+
+Query OK, 0 rows affected
+
+INSERT INTO t11 VALUES ('ab   '), ('ab')
+
+Query OK, 2 rows affected
+Records: 2  Duplicates: 0  Warnings: 0
+
+SELECT c, CHAR_LENGTH(c) FROM t11
+
++------+----------------+
+| c    | CHAR_LENGTH(c) |
++------+----------------+
+| ab   |              2 |
+| ab   |              2 |
++------+----------------+
+2 rows in set
+
+-- sql/12_scientific.sql
+ SELECT @@SESSION.sql_mode
+
++-----------------------------------------------------------------------------------------------------------------------+
+| @@SESSION.sql_mode                                                                                                    |
++-----------------------------------------------------------------------------------------------------------------------+
+| ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION |
++-----------------------------------------------------------------------------------------------------------------------+
+1 row in set
+
+DROP TABLE IF EXISTS t12
+
+Query OK, 0 rows affected
+
+CREATE TABLE t12 (n INT, d DECIMAL(10,2))
+
+Query OK, 0 rows affected
+
+INSERT INTO t12 VALUES ('1e2', '1e2')
+
+Query OK, 1 row affected
+
+SELECT * FROM t12
+
++------+--------+
+| n    | d      |
++------+--------+
+|  100 | 100.00 |
++------+--------+
+1 row in set
+

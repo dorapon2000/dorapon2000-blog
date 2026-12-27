@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS t6;
+CREATE TABLE t6 (s SET('a','b'));
+INSERT INTO t6 VALUES ('a,x,b');
+SELECT s FROM t6;
