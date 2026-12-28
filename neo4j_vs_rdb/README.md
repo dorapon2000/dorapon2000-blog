@@ -7,7 +7,7 @@
 | 検証 | 内容 |
 | --- | --- |
 | `ping` | 何もしない問い合わせ（`SELECT 1` / `RETURN 1`）。通信とドライバーの分の時間 |
-| `reach` | ある人から 1〜N 段のフォローでたどれる人数 |
+| `reach` | ある人から 1〜N ホップのフォローでたどれる人数 |
 | `shortest` | 2 人のあいだの最短経路の長さ。MySQL は WITH RECURSIVE と、アプリケーションで両側から探す書き方の 2 通り |
 | `monthly` | 月ごとのフォロー数 |
 | `insert` | フォローの INSERT |
@@ -53,8 +53,8 @@ docker compose up -d --wait
 | `--runs` | 10 | 空回しの後に測る回数 |
 | `--warmup` | 10 | 問い合わせごとの空回しの回数 |
 | `--starts` | 10 | 起点の人の数。`shortest` では 2 人の組の数 |
-| `--min-depth` | 1 | `reach` でたどる段数の下限 |
-| `--max-depth` | 3 | `reach` でたどる段数の上限。`shortest` では MySQL の再帰の上限 |
+| `--min-depth` | 1 | `reach` でたどるホップ数の下限 |
+| `--max-depth` | 3 | `reach` でたどるホップ数の上限。`shortest` では MySQL の再帰の上限 |
 | `--rows` | 100000 | `insert` で入れる件数 |
 | `--batch` | 1000 | `insert` で 1 回の問い合わせに入れる件数 |
 

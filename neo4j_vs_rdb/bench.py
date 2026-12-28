@@ -2,7 +2,7 @@
 
 usage: python bench.py <検証> [オプション]
   ping      何もしない問い合わせ（通信とドライバーの分の時間）
-  reach     ある人から 1〜N 段のフォローでたどれる人数
+  reach     ある人から 1〜N ホップのフォローでたどれる人数
   shortest  2 人のあいだの最短経路の長さ
   monthly   月ごとのフォロー数
   insert    フォローの INSERT
@@ -86,7 +86,7 @@ WITH RECURSIVE r (id, depth) AS (
 SELECT MIN(depth) FROM r WHERE id = %(b)s
 """
 
-# 両側から幅優先探索をする。1 段広げるたびに SQL を 1 本発行し、届いた人はアプリケーションで持つ
+# 両側から幅優先探索をする。1 ホップ広げるたびに SQL を 1 本発行し、届いた人はアプリケーションで持つ
 EXPAND_SQL = {
     True: "SELECT DISTINCT followee_id FROM follows WHERE follower_id IN %s",
     False: "SELECT DISTINCT follower_id FROM follows WHERE followee_id IN %s",
@@ -94,7 +94,7 @@ EXPAND_SQL = {
 
 
 def shortest_bidirectional(my, a: int, b: int, max_depth: int) -> list:
-    """返り値は WITH RECURSIVE と同じ形の [(経路の長さ,)]。max_depth 段までに見つからなければ [(None,)]。"""
+    """返り値は WITH RECURSIVE と同じ形の [(経路の長さ,)]。max_depth ホップまでに見つからなければ [(None,)]。"""
     if a == b:
         return [(0,)]
     dist = {True: {a: 0}, False: {b: 0}}  # True は a から前向き、False は b から後ろ向き
@@ -109,7 +109,7 @@ def shortest_bidirectional(my, a: int, b: int, max_depth: int) -> list:
             elif x not in dist[side]:
                 dist[side][x] = depth
                 nxt.append(x)
-        if met:  # 相手の側の段数は人によって違うので、段を最後まで見て一番短いものを取る
+        if met:  # 相手の側のホップ数は人によって違うので、この 1 ホップで届いた人を最後まで見て一番短いものを取る
             return [(min(met),)]
         if not nxt:
             break
