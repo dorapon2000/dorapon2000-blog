@@ -27,10 +27,13 @@ reach depth=4	MySQL WITH RECURSIVE	中央値 80.1 ms	(最小 76.6, 最大 105.9)
     たどれた人数: [9998, 9999]...[9998, 9999]
 reach depth=4	Neo4j	中央値 12.0 ms	(最小 11.6, 最大 13.1)
     たどれた人数: [9998, 9999]...[9998, 9999]
+# 最短経路は 2026-12-29 に、アプリケーションで両側から探す書き方を足して測り直した（コンテナの CPU を 6 個に制限）
 + .venv/bin/python bench.py shortest --max-depth 6
-shortest	MySQL WITH RECURSIVE	中央値 403.6 ms	(最小 373.7, 最大 620.6)
+shortest	MySQL WITH RECURSIVE	中央値 388.8 ms	(最小 385.1, 最大 396.4)
     経路の長さ: [3, 4, 3, 4, 4, 4, 4, 4, 3, 3]
-shortest	Neo4j	中央値 3.4 ms	(最小 3.0, 最大 4.3)
+shortest	MySQL 両側から	中央値 5.0 ms	(最小 3.4, 最大 6.1)
+    経路の長さ: [3, 4, 3, 4, 4, 4, 4, 4, 3, 3]
+shortest	Neo4j	中央値 4.2 ms	(最小 3.7, 最大 4.9)
     経路の長さ: [3, 4, 3, 4, 4, 4, 4, 4, 3, 3]
 + .venv/bin/python bench.py monthly
 monthly	MySQL	中央値 125.7 ms	(最小 125.7, 最大 125.7)

@@ -86,6 +86,37 @@ WITH RECURSIVE r (id, depth) AS (
 SELECT MIN(depth) FROM r WHERE id = %(b)s
 """
 
+# 両側から幅優先探索をする。1 段広げるたびに SQL を 1 本発行し、届いた人はアプリケーションで持つ
+EXPAND_SQL = {
+    True: "SELECT DISTINCT followee_id FROM follows WHERE follower_id IN %s",
+    False: "SELECT DISTINCT follower_id FROM follows WHERE followee_id IN %s",
+}
+
+
+def shortest_bidirectional(my, a: int, b: int, max_depth: int) -> list:
+    """返り値は WITH RECURSIVE と同じ形の [(経路の長さ,)]。max_depth 段までに見つからなければ [(None,)]。"""
+    if a == b:
+        return [(0,)]
+    dist = {True: {a: 0}, False: {b: 0}}  # True は a から前向き、False は b から後ろ向き
+    frontier = {True: [a], False: [b]}
+    for _ in range(max_depth):
+        side = len(frontier[True]) <= len(frontier[False])  # 人数が少ないほうを広げる
+        depth = dist[side][frontier[side][0]] + 1
+        nxt, met = [], []
+        for (x,) in run_mysql(my, EXPAND_SQL[side], (frontier[side],)):
+            if x in dist[not side]:
+                met.append(depth + dist[not side][x])
+            elif x not in dist[side]:
+                dist[side][x] = depth
+                nxt.append(x)
+        if met:  # 相手の側の段数は人によって違うので、段を最後まで見て一番短いものを取る
+            return [(min(met),)]
+        if not nxt:
+            break
+        frontier[side] = nxt
+    return [(None,)]
+
+
 SHORTEST_CYPHER = """
 MATCH p = SHORTEST 1 (a:User {id: $a})-[:FOLLOWS]->+(b:User {id: $b})
 RETURN length(p)
@@ -201,6 +232,7 @@ def bench_shortest(args, my, neo) -> None:
         "MySQL WITH RECURSIVE": lambda a, b: run_mysql(
             my, SHORTEST_SQL, {"a": a, "b": b, "max_depth": args.max_depth}
         ),
+        "MySQL 両側から": lambda a, b: shortest_bidirectional(my, a, b, args.max_depth),
         "Neo4j": lambda a, b: run_neo4j(neo, SHORTEST_CYPHER, {"a": a, "b": b}),
     }
     for name, q in cases.items():

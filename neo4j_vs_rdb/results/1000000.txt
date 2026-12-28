@@ -34,16 +34,21 @@ reach depth=5	MySQL WITH RECURSIVE	中央値 18,534.3 ms	(最小 18,038.6, 最�
     たどれた人数: [954218, 954253, 954317]...[954317, 954365, 954441]
 reach depth=5	Neo4j	中央値 684.4 ms	(最小 633.8, 最大 848.8)
     たどれた人数: [954218, 954253, 954317]...[954317, 954365, 954441]
+# 最短経路は 2026-12-29 に、アプリケーションで両側から探す書き方を足して測り直した（コンテナの CPU を 6 個に制限）
 + .venv/bin/python bench.py shortest --max-depth 6
     error: OperationalError: (3024, 'Query execution was interrupted, maximum statement execution time exceeded')
 shortest	MySQL WITH RECURSIVE	timeout
     経路の長さ: []
-shortest	Neo4j	中央値 4.7 ms	(最小 3.1, 最大 7.8)
+shortest	MySQL 両側から	中央値 34.5 ms	(最小 5.8, 最大 53.4)
+    経路の長さ: [5, 5, 5, 5, 6, 5, 5, 4, 5, 4]
+shortest	Neo4j	中央値 7.5 ms	(最小 3.6, 最大 25.5)
     経路の長さ: [5, 5, 5, 5, 6, 5, 5, 4, 5, 4]
 + .venv/bin/python bench.py shortest --max-depth 5 --runs 1 --warmup 1
-shortest	MySQL WITH RECURSIVE	中央値 20,865.2 ms	(最小 19,968.8, 最大 49,030.2)
+shortest	MySQL WITH RECURSIVE	中央値 21,874.9 ms	(最小 20,814.0, 最大 23,659.2)
     経路の長さ: [5, 5, 5, 5, None, 5, 5, 4, 5, 4]
-shortest	Neo4j	中央値 7.8 ms	(最小 4.0, 最大 43.5)
+shortest	MySQL 両側から	中央値 31.2 ms	(最小 5.7, 最大 39.5)
+    経路の長さ: [5, 5, 5, 5, None, 5, 5, 4, 5, 4]
+shortest	Neo4j	中央値 4.6 ms	(最小 4.1, 最大 9.8)
     経路の長さ: [5, 5, 5, 5, 6, 5, 5, 4, 5, 4]
 + .venv/bin/python bench.py monthly --runs 5 --warmup 1
 monthly	MySQL	中央値 13,660.3 ms	(最小 13,660.3, 最大 13,660.3)
