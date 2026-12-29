@@ -1,0 +1,61 @@
+# 2026-12-27 21:46:43 total = 9216.00M  used = 7610.50M  free = 1605.50M  (encrypted)
++ .venv/bin/python bench.py ping --runs 50
+ping	MySQL	中央値 1.0 ms	(最小 1.0, 最大 1.0)
+ping	Neo4j	中央値 4.4 ms	(最小 4.4, 最大 4.4)
++ .venv/bin/python bench.py reach --max-depth 4
+reach depth=1	MySQL JOIN	中央値 1.5 ms	(最小 1.2, 最大 2.1)
+    たどれた人数: [20]...[20]
+reach depth=1	MySQL WITH RECURSIVE	中央値 1.4 ms	(最小 1.3, 最大 1.8)
+    たどれた人数: [20]...[20]
+reach depth=1	Neo4j	中央値 5.9 ms	(最小 4.9, 最大 10.1)
+    たどれた人数: [20]...[20]
+reach depth=2	MySQL JOIN	中央値 2.0 ms	(最小 1.7, 最大 2.2)
+    たどれた人数: [420]...[420]
+reach depth=2	MySQL WITH RECURSIVE	中央値 2.3 ms	(最小 1.9, 最大 6.5)
+    たどれた人数: [420]...[420]
+reach depth=2	Neo4j	中央値 4.8 ms	(最小 3.9, 最大 6.6)
+    たどれた人数: [420]...[420]
+reach depth=3	MySQL JOIN	中央値 9.0 ms	(最小 7.0, 最大 12.1)
+    たどれた人数: [8379, 8381, 8383]...[8389, 8390, 8394]
+reach depth=3	MySQL WITH RECURSIVE	中央値 10.6 ms	(最小 10.3, 最大 11.2)
+    たどれた人数: [8379, 8381, 8383]...[8389, 8390, 8394]
+reach depth=3	Neo4j	中央値 10.9 ms	(最小 6.5, 最大 29.8)
+    たどれた人数: [8379, 8381, 8383]...[8389, 8390, 8394]
+reach depth=4	MySQL JOIN	中央値 137.0 ms	(最小 129.3, 最大 177.8)
+    たどれた人数: [154214, 154294, 154328]...[154490, 154548, 154588]
+reach depth=4	MySQL WITH RECURSIVE	中央値 240.5 ms	(最小 237.8, 最大 285.6)
+    たどれた人数: [154214, 154294, 154328]...[154490, 154548, 154588]
+reach depth=4	Neo4j	中央値 42.7 ms	(最小 40.2, 最大 52.8)
+    たどれた人数: [154214, 154294, 154328]...[154490, 154548, 154588]
++ .venv/bin/python bench.py reach --min-depth 5 --max-depth 5 --runs 3 --starts 5 --warmup 1
+reach depth=5	MySQL JOIN	中央値 8,412.3 ms	(最小 7,443.5, 最大 9,819.1)
+    たどれた人数: [954218, 954253, 954317]...[954317, 954365, 954441]
+reach depth=5	MySQL WITH RECURSIVE	中央値 18,534.3 ms	(最小 18,038.6, 最大 22,038.6)
+    たどれた人数: [954218, 954253, 954317]...[954317, 954365, 954441]
+reach depth=5	Neo4j	中央値 684.4 ms	(最小 633.8, 最大 848.8)
+    たどれた人数: [954218, 954253, 954317]...[954317, 954365, 954441]
+# 最短経路は 2026-12-29 に、アプリケーションで両側から探す書き方を足して測り直した（コンテナの CPU を 6 個に制限）
++ .venv/bin/python bench.py shortest --max-depth 6
+    error: OperationalError: (3024, 'Query execution was interrupted, maximum statement execution time exceeded')
+shortest	MySQL WITH RECURSIVE	timeout
+    経路の長さ: []
+shortest	MySQL 両側から	中央値 34.5 ms	(最小 5.8, 最大 53.4)
+    経路の長さ: [5, 5, 5, 5, 6, 5, 5, 4, 5, 4]
+shortest	Neo4j	中央値 7.5 ms	(最小 3.6, 最大 25.5)
+    経路の長さ: [5, 5, 5, 5, 6, 5, 5, 4, 5, 4]
++ .venv/bin/python bench.py shortest --max-depth 5 --runs 1 --warmup 1
+shortest	MySQL WITH RECURSIVE	中央値 21,874.9 ms	(最小 20,814.0, 最大 23,659.2)
+    経路の長さ: [5, 5, 5, 5, None, 5, 5, 4, 5, 4]
+shortest	MySQL 両側から	中央値 31.2 ms	(最小 5.7, 最大 39.5)
+    経路の長さ: [5, 5, 5, 5, None, 5, 5, 4, 5, 4]
+shortest	Neo4j	中央値 4.6 ms	(最小 4.1, 最大 9.8)
+    経路の長さ: [5, 5, 5, 5, 6, 5, 5, 4, 5, 4]
++ .venv/bin/python bench.py monthly --runs 5 --warmup 1
+monthly	MySQL	中央値 13,660.3 ms	(最小 13,660.3, 最大 13,660.3)
+    72 か月、最初の月: ('2020-01', 282544)
+monthly	Neo4j	中央値 23,353.1 ms	(最小 23,353.1, 最大 23,353.1)
+    72 か月、最初の月: (2020, 1, 282544)
++ .venv/bin/python bench.py insert --runs 5 --warmup 1
+insert rows=100000 batch=1000	MySQL	中央値 3,755.4 ms	(最小 3,755.4, 最大 3,755.4)
+insert rows=100000 batch=1000	Neo4j	中央値 8,064.8 ms	(最小 8,064.8, 最大 8,064.8)
+# 2026-12-27 22:16:40 total = 9216.00M  used = 8358.50M  free = 857.50M  (encrypted)

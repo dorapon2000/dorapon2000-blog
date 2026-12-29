@@ -1,0 +1,38 @@
+services:
+  mysql:
+    image: mysql:9.7.4
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: bench
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./my.cnf:/etc/mysql/conf.d/my.cnf:ro
+      - ./data:/import
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 60
+
+  neo4j:
+    image: neo4j:2026.11.0-community
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_pagecache_size: 2G
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_heap_max__size: 1G
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - ./data:/import:ro
+      - neo4j:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:7474/"]
+      interval: 2s
+      retries: 60
+
+volumes:
+  mysql:
+  neo4j:
