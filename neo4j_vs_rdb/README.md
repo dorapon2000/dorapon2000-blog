@@ -77,7 +77,7 @@ docker compose up -d --wait
 .venv/bin/python bench.py insert --runs 5 --warmup 1
 ```
 
-100 万人（`results/1000000.txt`）。`load.sh` に 8 分ほどかかります（`results/load_1000000.txt`）。MySQL で 1 回に数十秒かかる問い合わせと INSERT は、回数と空回しを減らしています。
+100 万人（`results/1000000.txt`）。`load.sh` に 8 分ほどかかります（`results/load_1000000.txt`）。MySQL で時間がかかる問い合わせと INSERT は、回数と空回しを減らしています。
 
 ```sh
 ./load.sh 1000000 20
